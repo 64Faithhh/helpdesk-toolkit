@@ -1,0 +1,47 @@
+# Runs the tests and lint checks on every push and pull request.
+# It never touches Active Directory or ServiceNow: AD commands are faked
+# (mocked) in the tests, and no passwords or secrets are used here.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell:
+    name: PowerShell (${{ matrix.shell }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # powershell = Windows PowerShell 5.1 (what Windows Server has)
+        # pwsh       = PowerShell 7
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Pester 6 and PSScriptAnalyzer
+        run: |
+          Install-Module Pester -MinimumVersion 6.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+
+      - name: Lint (PSScriptAnalyzer)
+        run: |
+          $findings = Invoke-ScriptAnalyzer -Path ad -Recurse -Settings ./PSScriptAnalyzerSettings.psd1
+          $findings | Format-Table RuleName, ScriptName, Line, Message -AutoSize -Wrap
+          if ($findings) { exit 1 }
+
+      - name: Unit tests (Pester, fake AD)
+        run: |
+          Import-Module Pester -MinimumVersion 6.0
+          $config = New-PesterConfiguration
+          $config.Run.Path = 'ad/tests'
+          $config.Run.Exit = $true
+          $config.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $config
