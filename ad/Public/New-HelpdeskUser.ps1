@@ -72,12 +72,6 @@ function New-HelpdeskUser {
                 $username = Get-HelpdeskUsername -FirstName $first -LastName $last
                 if ($PSCmdlet.ShouldProcess("$username ($fullName) in $($dept.OUPath)", 'Create AD user')) {
                     $password = New-HelpdeskPassword
-                    # Build the SecureString one character at a time instead of
-                    # ConvertTo-SecureString -AsPlainText (a habit lint warns about).
-                    $securePassword = [securestring]::new()
-                    foreach ($char in $password.ToCharArray()) { $securePassword.AppendChar($char) }
-                    $securePassword.MakeReadOnly()
-
                     $newUser = @{
                         Name                  = $fullName
                         DisplayName           = $fullName
@@ -88,7 +82,7 @@ function New-HelpdeskUser {
                         Title                 = $title
                         Department            = $dept.Name
                         Path                  = $dept.OUPath
-                        AccountPassword       = $securePassword
+                        AccountPassword       = (ConvertTo-HelpdeskSecureString -Text $password)
                         ChangePasswordAtLogon = $true
                         Enabled               = $true
                         ErrorAction           = 'Stop'

@@ -1,3 +1,17 @@
+function ConvertTo-HelpdeskSecureString {
+    # AD wants passwords as a SecureString (kept encrypted in memory).
+    # Built one character at a time instead of ConvertTo-SecureString -AsPlainText,
+    # a habit the lint check warns about.
+    [CmdletBinding()]
+    [OutputType([securestring])]
+    param([Parameter(Mandatory)] [string] $Text)
+
+    $secure = [securestring]::new()
+    foreach ($char in $Text.ToCharArray()) { $secure.AppendChar($char) }
+    $secure.MakeReadOnly()
+    $secure
+}
+
 function New-HelpdeskPassword {
     <#
     .SYNOPSIS
