@@ -1,0 +1,19 @@
+# Secrets: never commit these
+.env
+
+# Script run logs (may name real accounts)
+logs/
+*.log
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Claude's plan-progress scratch folder
+.superpowers/
+
+# Pester test output
+testResults.xml
