@@ -13,7 +13,7 @@ param(
     [Parameter(Position = 0, ValueFromPipeline)] $Identity,
     $Filter, $Properties, $SearchBase, $Server,
     $Name, $GivenName, $Surname, $DisplayName, $SamAccountName, $UserPrincipalName,
-    $Title, $Department, $Path, $AccountPassword, $ChangePasswordAtLogon, $Enabled,
+    $Title, $Department, $Manager, $Path, $AccountPassword, $ChangePasswordAtLogon, $Enabled,
     $Members, $Description, $TargetPath, [switch] $Reset, $NewPassword
 )
 throw "AD stub $($MyInvocation.MyCommand.Name) was called without a Mock"

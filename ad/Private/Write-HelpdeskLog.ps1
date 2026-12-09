@@ -15,7 +15,8 @@ function Write-HelpdeskLog {
 
     $folder = Split-Path $LogPath -Parent
     if ($folder -and -not (Test-Path $folder)) {
-        New-Item -ItemType Directory -Path $folder -Force | Out-Null
+        # -WhatIf:$false: a dry run still writes its log, it just changes nothing in AD.
+        New-Item -ItemType Directory -Path $folder -Force -WhatIf:$false | Out-Null
     }
 
     [pscustomobject][ordered]@{
@@ -25,5 +26,5 @@ function Write-HelpdeskLog {
         User    = $User
         Result  = $Result
         Message = $Message
-    } | Export-Csv -Path $LogPath -Append -NoTypeInformation -Encoding UTF8
+    } | Export-Csv -Path $LogPath -Append -NoTypeInformation -Encoding UTF8 -WhatIf:$false
 }
