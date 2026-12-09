@@ -1,0 +1,30 @@
+# Triage rules: edit these words to change how tickets are scored.
+# Words are matched as whole words, ignoring upper/lower case,
+# in the ticket's short description and description.
+#
+# ServiceNow scale: 1 = High, 2 = Medium, 3 = Low.
+# ServiceNow works out Priority from Impact + Urgency.
+
+# Group for tickets that match no route below.
+default_group = "Service Desk"
+
+[impact]   # how many people are affected
+high = ["whole floor", "everyone", "all users", "entire office", "outage"]
+medium = ["team", "department", "several"]
+
+[urgency]  # how badly work is blocked
+high = ["down", "can't work", "cannot work", "outage", "urgent"]
+medium = ["slow", "intermittent"]
+
+# Routing: the first group (top to bottom) with a matching word wins.
+[[routes]]
+group = "Network"
+keywords = ["vpn", "wifi", "wi-fi", "internet", "network"]
+
+[[routes]]
+group = "Hardware"
+keywords = ["printer", "laptop", "monitor", "keyboard", "dock"]
+
+[[routes]]
+group = "Service Desk"
+keywords = ["password", "locked", "access", "login", "log in"]

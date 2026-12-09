@@ -1,0 +1,31 @@
+[project]
+name = "helpdesk-triage"
+version = "0.1.0"
+description = "Scores and routes new ServiceNow incidents with simple, explainable rules."
+authors = [{ name = "64Faithhh" }]
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+helpdesk-triage = "helpdesk_triage.cli:main"
+helpdesk-seed = "helpdesk_triage.seed:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E/F: errors, I: import order, B: common bugs, UP: modern Python
+select = ["E", "F", "I", "B", "UP"]
