@@ -55,7 +55,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2  # no plain "v10" tag exists, so pin the full version
         with:
           python-version: "3.12"   # the oldest version we support
 
